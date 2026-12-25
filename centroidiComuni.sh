@@ -13,8 +13,8 @@ rm "$folder"/output/*
 # mapshaper data/Localita_11_WGS84/Localita_11_WGS84.shp -filter 'CENTRO_CL == "1"' -simplify 0.8 visvalingam -proj wgs84 -o data/Localita_11_WGS84/Localita_11_WGS84_topo.topojson
 
 # estrai "Continuous urban fabric" e "Discontinuous urban fabric" e fanne il dissolve
-mapshaper "$folder"/data/corine_2018.topojson -filter 'CODE_18 == "111"' -dissolve2 -proj from=EPSG:32632 -o "$folder"/processing/111.shp
-mapshaper "$folder"/data/corine_2018.topojson -filter 'CODE_18 == "112"' -dissolve2 -proj from=EPSG:32632 -o "$folder"/processing/112.shp
+mapshaper "$folder"/data/corine_2018.topojson -filter 'CODE_18 == "111"' -dissolve -proj from=EPSG:32632 -o "$folder"/processing/111.shp
+mapshaper "$folder"/data/corine_2018.topojson -filter 'CODE_18 == "112"' -dissolve -proj from=EPSG:32632 -o "$folder"/processing/112.shp
 
 # clippa i limiti comunali ISTAT con 111 e 112
 mapshaper "$folder"/data/Comuni01012019_g_WGS84.topojson -clip "$folder"/processing/111.shp -explode -each 'code="111"' -proj from=EPSG:32632 -o "$folder"/processing/comuni_111.shp
